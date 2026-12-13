@@ -1,0 +1,23 @@
+[package]
+name = "io-random"
+description = "I/O-free random requests for Rust"
+version = "0.1.0"
+authors = ["Clément DOUIN (soywod) <pimalaya.org@posteo.net>"]
+rust-version = "1.87"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+categories = ["asynchronous", "cryptography", "no-std"]
+keywords = ["pimalaya", "io-free", "random", "sans-io", "no-std"]
+homepage = "https://pimalaya.org"
+documentation = "https://docs.rs/io-random/latest/io_random"
+repository = "https://github.com/pimalaya/io-random"
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[dependencies]
+io-free = { version = "0.1", default-features = false }
+
+[patch.crates-io]
+io-free = { git = "https://github.com/pimalaya/io-free", branch = "master" }
