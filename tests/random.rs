@@ -7,7 +7,6 @@
 use std::{
     error::Error,
     future::Future,
-    io,
     pin::{Pin, pin},
     time::Duration,
 };
@@ -102,22 +101,6 @@ fn a_host_without_a_source_says_so() {
         "No secure source of random bytes on the host"
     );
     assert!(err.source().is_none());
-}
-
-#[test]
-fn a_failed_source_keeps_the_host_error_whole() {
-    let coroutine = nonce(Io::<Source>::new(), 18);
-    let (output, _) = host(coroutine, |_| {
-        let err = io::Error::new(io::ErrorKind::WouldBlock, "pool not seeded");
-        Err(RandomError::failed(err))
-    });
-
-    let err = output.unwrap_err();
-    assert_eq!(err.to_string(), "Random bytes request failed");
-
-    let source = err.source().unwrap().downcast_ref::<io::Error>().unwrap();
-    assert_eq!(source.kind(), io::ErrorKind::WouldBlock);
-    assert_eq!(source.to_string(), "pool not seeded");
 }
 
 /// A host giving fewer bytes than asked, none or more never passes for

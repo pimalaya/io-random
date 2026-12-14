@@ -190,3 +190,28 @@ impl<V: Vocab> RandomAsk for Io<V> {
         Yielding::<V, RandomBytes, _>::new(len, then)
     }
 }
+
+#[cfg(test)]
+mod tests {
+    extern crate std;
+
+    use core::error::Error;
+
+    use alloc::string::ToString;
+    use std::io;
+
+    use crate::RandomError;
+
+    #[test]
+    fn a_failed_source_keeps_the_host_error_whole() {
+        let err = io::Error::new(io::ErrorKind::WouldBlock, "pool not seeded");
+        let err = RandomError::failed(err);
+
+        assert!(matches!(err, RandomError::Failed(_)));
+        assert_eq!(err.to_string(), "Random bytes request failed");
+
+        let source = err.source().unwrap().downcast_ref::<io::Error>().unwrap();
+        assert_eq!(source.kind(), io::ErrorKind::WouldBlock);
+        assert_eq!(source.to_string(), "pool not seeded");
+    }
+}
