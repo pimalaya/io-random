@@ -2,7 +2,7 @@
 
 I/O-free random requests for Rust
 
-The random request of [io-free](https://github.com/pimalaya/io-free) coroutines: bytes drawn by the host from a cryptographically secure source. A protocol written on it needs no source of randomness of its own and stays `no_std` and runtime-agnostic: a nonce, a boundary or a unique name is drawn by the host (io-random-std for std), or by a layer answering it as a coroutine (fixed bytes in a test).
+The random request of [io-free](https://github.com/io-free/io-free) coroutines: bytes drawn by the host from a cryptographically secure source. A protocol written on it needs no source of randomness of its own and stays `no_std` and runtime-agnostic: a nonce, a boundary or a unique name is drawn by the host (io-random-std for std), or by a layer answering it as a coroutine (fixed bytes in a test).
 
 ```rust
 use io_free::{app, io::Io, run::Run};
